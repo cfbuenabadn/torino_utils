@@ -1,0 +1,31 @@
+# This repository is macaque-only by design. No human data belongs here.
+# Guarded by basename patterns so a stray copy cannot be committed by accident.
+Human.*
+Human_*
+*.EL_corrected.chr6.*
+gencode.exons_annotation*
+
+# Example outputs: the committed fit is the reference, everything else a rerun
+# produces is disposable.
+/examples/results/*
+!/examples/results/Macaque_SYNGR1.rds
+
+# Slurm logs land next to the submission script
+*.log
+
+# Python build residue
+__pycache__/
+*.py[cod]
+
+# Jupyter autosaves
+.ipynb_checkpoints/
+
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+
+# OS
+.DS_Store

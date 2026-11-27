@@ -1,0 +1,8 @@
+tissue	group	background_excludes
+Brain	Brain	Cerebellum
+Cerebellum	Cerebellum	Brain
+Heart	Heart	
+Kidney	Kidney	
+Liver	Liver	
+Ovary	Ovary	
+Testis	Testis	
