@@ -13,9 +13,11 @@
 # Fit Torino to the macaque SYNGR1 locus.
 #
 # A batch job rather than a notebook cell: the factorization needs more memory
-# than a midway3 login node allows (8 GB per user). This fit peaks near 0.8 GB
-# of the 32 GB requested; wall time has ranged from 19 to 79 minutes depending
-# on the node.
+# than a midway3 login node allows (8 GB per user). The fit itself is cheap:
+# ~3.5 min of CPU and ~0.8 GB of the 32 GB requested, effectively
+# single-threaded. Wall time is dominated by I/O latency and node contention,
+# not computation -- identical CPU time has taken 19 and 79 minutes on
+# different nodes -- so the generous --time is headroom, not a cost estimate.
 #
 #   cd examples/example_scripts && sbatch Torino.SYNGR1_macaque.sh
 #   squeue -u $USER

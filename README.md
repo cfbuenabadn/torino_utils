@@ -90,8 +90,13 @@ sbatch Torino.SYNGR1_macaque.sh
 ```
 
 It rewrites `examples/results/Macaque_SYNGR1.rds` byte-for-byte (verified), so
-the notebooks can equally be run against the committed fit. Peak memory stays
-under 1 GB; wall time varied from 19 to 79 minutes across nodes.
+the notebooks can equally be run against the committed fit.
+
+The fit is cheap: about **3.5 minutes of CPU** and **under 1 GB** of memory.
+It is effectively single-threaded, so extra cores do not help. Wall time is
+dominated by I/O latency and node contention rather than computation — the
+same fit has taken 19 and 79 minutes on different nodes for identical CPU
+time — so request wall time generously and do not read it as a cost estimate.
 
 Requires the `torino` R package (≥ 0.2.0) and, for the pattern notebook,
 `bedtools` on `PATH` — pybedtools shells out to `intersectBed`.
